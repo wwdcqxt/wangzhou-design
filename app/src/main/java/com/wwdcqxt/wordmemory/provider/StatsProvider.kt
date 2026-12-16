@@ -36,7 +36,7 @@ class StatsProvider : ContentProvider() {
         runBlocking(Dispatchers.IO) {
             when (uri.pathSegments.firstOrNull()) {
                 PATH_OVERVIEW -> overviewCursor()
-                PATH_DAILY -> dailyCursor()
+                PATH_DAILY -> dailyCursor(uri)
                 PATH_TOP_WRONG -> topWrongCursor()
                 else -> throw IllegalArgumentException("未知的查询路径：$uri")
             }
@@ -101,8 +101,10 @@ class StatsProvider : ContentProvider() {
         }
     }
 
-    private suspend fun dailyCursor(): Cursor {
-        val snapshot = statsRepository.snapshot()
+    private suspend fun dailyCursor(uri: Uri): Cursor {
+        // days 查询参数：默认 14 天（柱状图），看板热力图传 30；限制在 1~90
+        val days = uri.getQueryParameter(StatsContract.QUERY_DAYS)?.toIntOrNull()?.coerceIn(1, 90) ?: 14
+        val snapshot = statsRepository.snapshot(days = days)
         val columns = arrayOf(
             StatsContract.DailyColumns.DAY,
             StatsContract.DailyColumns.REVIEWS,

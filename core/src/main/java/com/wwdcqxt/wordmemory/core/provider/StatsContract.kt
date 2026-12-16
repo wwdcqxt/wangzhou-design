@@ -19,8 +19,18 @@ object StatsContract {
     /** 总览：单行，列见 [OverviewColumns] */
     val OVERVIEW: Uri = Uri.parse("$BASE/overview")
 
-    /** 每日统计：多行，列见 [DailyColumns] */
+    /** 每日统计：多行，列见 [DailyColumns]，默认最近 14 天 */
     val DAILY: Uri = Uri.parse("$BASE/daily")
+
+    /**
+     * 指定天数的每日统计（1~90 天），例如热力图取 30 天：
+     * `content://.../daily?days=30`
+     */
+    fun dailyUri(days: Int): Uri = DAILY.buildUpon()
+        .appendQueryParameter(QUERY_DAYS, days.coerceIn(1, 90).toString())
+        .build()
+
+    const val QUERY_DAYS = "days"
 
     /** 错词 Top N，按错误次数降序 */
     val TOP_WRONG: Uri = Uri.parse("$BASE/top_wrong")
