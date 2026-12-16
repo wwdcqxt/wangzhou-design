@@ -120,8 +120,33 @@
     <string name="settings_dashboard">打开数据看板</string>
     <string name="settings_dashboard_missing">未安装数据看板模块（dashboard）</string>
     <string name="settings_about">关于</string>
-    <string name="settings_about_desc">单词记忆 v1.0.0 · 学号 202405100117 · 王洲</string>
+    <string name="settings_about_desc">单词记忆 v1.1.0 · 学号 202405100117 · 王洲</string>
     <string name="settings_stats">学习统计</string>
+
+    <!-- 发音 -->
+    <string name="common_pronounce">听发音</string>
+    <string name="pronounce_unavailable">当前设备暂不支持发音</string>
+
+    <!-- 拼写练习 -->
+    <string name="home_start_spelling">拼写练习</string>
+    <string name="spell_title">拼写练习</string>
+    <string name="spell_question_format">第 %1$d 题 / 共 %2$d 题</string>
+    <string name="spell_prompt">根据中文释义写出英文单词</string>
+    <string name="spell_input_hint">输入英文单词</string>
+    <string name="spell_hint">提示首字母</string>
+    <string name="spell_check">检查</string>
+    <string name="spell_next">下一题</string>
+    <string name="spell_finish">查看结果</string>
+    <string name="spell_correct">拼写正确！</string>
+    <string name="spell_wrong">拼写不对，正确答案是：%1$s</string>
+    <string name="spell_hint_prefix">首字母提示：%1$s</string>
+    <string name="spell_empty_input">请先输入单词</string>
+    <string name="spell_need_words">至少需要 1 个单词才能开始拼写</string>
+    <string name="spell_result_title">拼写练习结束</string>
+    <string name="spell_result_format">拼写正确 %1$d / %2$d 题，正确率 %3$d%%</string>
+    <string name="spell_again">再练一次</string>
+    <string name="wrong_practice_quiz">选择题再练</string>
+    <string name="wrong_practice_spelling">拼写题再练</string>
 
     <!-- 通用 -->
     <string name="common_ok">确定</string>

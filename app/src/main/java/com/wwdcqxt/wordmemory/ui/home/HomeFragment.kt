@@ -69,6 +69,9 @@ class HomeFragment : Fragment() {
         binding.btnQuiz.setOnClickListener {
             findNavController().navigate(R.id.action_home_to_quiz)
         }
+        binding.btnSpelling.setOnClickListener {
+            findNavController().navigate(R.id.action_home_to_spelling)
+        }
         binding.btnSeed.setOnClickListener { viewModel.importSeedWordBook() }
         binding.btnRetry.setOnClickListener { viewModel.refresh() }
 

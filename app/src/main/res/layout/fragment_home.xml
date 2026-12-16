@@ -153,6 +153,15 @@
             app:cornerRadius="14dp" />
     </LinearLayout>
 
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnSpelling"
+        style="@style/Widget.Material3.Button.TonalButton"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:text="@string/home_start_spelling"
+        app:cornerRadius="14dp" />
+
     <TextView
         android:id="@+id/tvReminderBanner"
         android:layout_width="match_parent"

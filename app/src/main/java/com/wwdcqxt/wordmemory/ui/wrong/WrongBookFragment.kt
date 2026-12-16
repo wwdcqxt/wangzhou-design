@@ -55,12 +55,7 @@ class WrongBookFragment : Fragment() {
 
         binding.rvWrong.layoutManager = LinearLayoutManager(requireContext())
         binding.rvWrong.adapter = adapter
-        binding.btnPractice.setOnClickListener {
-            findNavController().navigate(
-                R.id.action_wrong_to_quiz,
-                Bundle().apply { putBoolean("wrongOnly", true) }
-            )
-        }
+        binding.btnPractice.setOnClickListener { showPracticeDialog() }
 
         viewLifecycleOwner.lifecycleScope.launch {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
@@ -72,6 +67,21 @@ class WrongBookFragment : Fragment() {
                 }
             }
         }
+    }
+
+    /** 错题再练：让用户选择选择题还是拼写题 */
+    private fun showPracticeDialog() {
+        val options = arrayOf(
+            getString(R.string.wrong_practice_quiz),
+            getString(R.string.wrong_practice_spelling)
+        )
+        com.google.android.material.dialog.MaterialAlertDialogBuilder(requireContext())
+            .setTitle(R.string.wrong_practice)
+            .setItems(options) { _, which ->
+                val action = if (which == 0) R.id.action_wrong_to_quiz else R.id.action_wrong_to_spelling
+                findNavController().navigate(action, Bundle().apply { putBoolean("wrongOnly", true) })
+            }
+            .show()
     }
 
     private fun render(state: WrongBookViewModel.UiState) {
