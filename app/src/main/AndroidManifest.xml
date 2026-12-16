@@ -12,6 +12,13 @@
         android:name="com.wwdcqxt.wordmemory.permission.READ_STATS"
         android:protectionLevel="signature" />
 
+    <!-- 发音使用系统 TTS 引擎（Android 11+ 需要声明查询，否则可能找不到引擎） -->
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.TTS_SERVICE" />
+        </intent>
+    </queries>
+
     <application
         android:name=".WordMemoryApp"
         android:allowBackup="true"

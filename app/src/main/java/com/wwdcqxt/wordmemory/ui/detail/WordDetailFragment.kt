@@ -18,6 +18,7 @@ import com.wwdcqxt.wordmemory.databinding.FragmentWordDetailBinding
 import com.wwdcqxt.wordmemory.databinding.ItemReviewLogBinding
 import com.wwdcqxt.wordmemory.ui.common.appContainer
 import com.wwdcqxt.wordmemory.ui.common.viewModelFactory
+import com.wwdcqxt.wordmemory.util.SpeechPlayer
 import com.wwdcqxt.wordmemory.util.TimeFormats
 import kotlinx.coroutines.launch
 
@@ -30,6 +31,8 @@ class WordDetailFragment : Fragment() {
     private val binding get() = requireNotNull(_binding)
 
     private val wordId: Long by lazy { requireArguments().getLong("wordId") }
+
+    private var speech: SpeechPlayer? = null
 
     private val viewModel: WordDetailViewModel by viewModels {
         viewModelFactory {
@@ -58,6 +61,14 @@ class WordDetailFragment : Fragment() {
         binding.btnOnline.setOnClickListener { viewModel.lookupOnline() }
         binding.btnFamiliar.setOnClickListener { viewModel.toggleFamiliar() }
         binding.btnWrong.setOnClickListener { viewModel.toggleWrong() }
+
+        val player = SpeechPlayer(requireContext()) {
+            if (isAdded) Toast.makeText(requireContext(), R.string.pronounce_unavailable, Toast.LENGTH_SHORT).show()
+        }
+        speech = player
+        binding.btnSpeak.setOnClickListener {
+            viewModel.state.value.word?.headword?.let { player.speak(it) }
+        }
 
         viewLifecycleOwner.lifecycleScope.launch {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
@@ -144,6 +155,8 @@ class WordDetailFragment : Fragment() {
     }
 
     override fun onDestroyView() {
+        speech?.shutdown()
+        speech = null
         _binding = null
         super.onDestroyView()
     }

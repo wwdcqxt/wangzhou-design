@@ -79,6 +79,16 @@
                     android:paddingBottom="2dp"
                     android:textColor="@color/brand_primary_dark"
                     android:textSize="12sp" />
+
+                <ImageButton
+                    android:id="@+id/btnSpeak"
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:layout_marginStart="8dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="@string/common_pronounce"
+                    android:src="@drawable/ic_speak"
+                    app:tint="@color/brand_primary" />
             </LinearLayout>
 
             <TextView

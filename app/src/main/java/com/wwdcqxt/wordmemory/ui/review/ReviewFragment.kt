@@ -4,6 +4,7 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.Toast
 import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
@@ -16,6 +17,7 @@ import com.wwdcqxt.wordmemory.core.domain.algorithm.EbbinghausScheduler
 import com.wwdcqxt.wordmemory.databinding.FragmentReviewBinding
 import com.wwdcqxt.wordmemory.ui.common.appContainer
 import com.wwdcqxt.wordmemory.ui.common.viewModelFactory
+import com.wwdcqxt.wordmemory.util.SpeechPlayer
 import kotlinx.coroutines.launch
 
 /**
@@ -30,6 +32,8 @@ class ReviewFragment : Fragment() {
     private val viewModel: ReviewViewModel by viewModels {
         viewModelFactory { ReviewViewModel(appContainer.reviewRepository) }
     }
+
+    private var speech: SpeechPlayer? = null
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -49,6 +53,14 @@ class ReviewFragment : Fragment() {
         }
         binding.cardWord.setOnClickListener { viewModel.reveal() }
         binding.btnShowAnswer.setOnClickListener { viewModel.reveal() }
+
+        val player = SpeechPlayer(requireContext()) {
+            if (isAdded) Toast.makeText(requireContext(), R.string.pronounce_unavailable, Toast.LENGTH_SHORT).show()
+        }
+        speech = player
+        binding.btnSpeak.setOnClickListener {
+            viewModel.state.value.current?.word?.headword?.let { player.speak(it) }
+        }
         binding.btnAgain.setOnClickListener { viewModel.grade(EbbinghausScheduler.QUALITY_AGAIN) }
         binding.btnHard.setOnClickListener { viewModel.grade(EbbinghausScheduler.QUALITY_HARD) }
         binding.btnGood.setOnClickListener { viewModel.grade(EbbinghausScheduler.QUALITY_GOOD) }
@@ -115,6 +127,8 @@ class ReviewFragment : Fragment() {
     }
 
     override fun onDestroyView() {
+        speech?.shutdown()
+        speech = null
         _binding = null
         super.onDestroyView()
     }

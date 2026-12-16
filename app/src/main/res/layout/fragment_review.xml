@@ -83,6 +83,15 @@
                 android:textColor="@color/text_secondary"
                 android:textSize="16sp" />
 
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnSpeak"
+                style="@style/Widget.Material3.Button.TextButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:text="@string/common_pronounce"
+                android:textSize="13sp" />
+
             <View
                 android:id="@+id/dividerAnswer"
                 android:layout_width="60dp"
