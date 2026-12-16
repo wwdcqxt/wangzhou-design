@@ -1,0 +1,34 @@
+{
+  "app": "WordMemory",
+  "exportedAt": "2026-12-16 13:17:15",
+  "overview": {
+    "totalWords": 214,
+    "totalCards": 214,
+    "learnedCards": 0,
+    "masteredCards": 0,
+    "dueCards": 213,
+    "totalReviews": 1,
+    "correctReviews": 1,
+    "accuracy": 1,
+    "todayReviews": 1,
+    "todayAccuracy": 1,
+    "streakDays": 1,
+    "wrongCount": 1
+  },
+  "daily": [
+    {
+      "day": "2026-12-16",
+      "reviews": 1,
+      "correct": 1,
+      "accuracy": 1
+    }
+  ],
+  "wrong": [
+    {
+      "wordId": 124,
+      "headword": "delay",
+      "meaning": "v. 推迟；n. 延误",
+      "wrongCount": 1
+    }
+  ]
+}
