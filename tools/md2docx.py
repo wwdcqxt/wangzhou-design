@@ -250,4 +250,7 @@ def build():
 
 
 if __name__ == "__main__":
+    if len(sys.argv) >= 3:
+        SRC = Path(sys.argv[1])
+        DST = Path(sys.argv[2])
     build()

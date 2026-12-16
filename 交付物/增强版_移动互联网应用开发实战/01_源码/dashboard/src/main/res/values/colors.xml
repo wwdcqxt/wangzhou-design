@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="dash_primary">#0F766E</color>
+    <color name="dash_primary_light">#CCFBF1</color>
+    <color name="dash_accent">#14B8A6</color>
+    <color name="dash_bg">#F8FAFC</color>
+    <color name="dash_text">#0F172A</color>
+    <color name="dash_text_secondary">#64748B</color>
+    <color name="dash_grid">#E2E8F0</color>
+    <color name="dash_bar">#14B8A6</color>
+    <color name="dash_bar_dim">#99F6E4</color>
+    <color name="dash_error">#DC2626</color>
+
+    <!-- 热力图 5 档颜色：0 次 → 10 次以上 -->
+    <color name="dash_heat_0">#E8EDF2</color>
+    <color name="dash_heat_1">#A7F3D0</color>
+    <color name="dash_heat_2">#34D399</color>
+    <color name="dash_heat_3">#10B981</color>
+    <color name="dash_heat_4">#047857</color>
+</resources>
