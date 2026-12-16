@@ -21,6 +21,7 @@ import com.wwdcqxt.wordmemory.dashboard.data.StatsReader
 import com.wwdcqxt.wordmemory.dashboard.databinding.ActivityDashboardBinding
 import com.wwdcqxt.wordmemory.dashboard.databinding.ItemWrongRowBinding
 import com.wwdcqxt.wordmemory.dashboard.export.CsvExporter
+import com.wwdcqxt.wordmemory.dashboard.export.JsonExporter
 import kotlinx.coroutines.launch
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -40,6 +41,7 @@ class MainActivity : AppCompatActivity() {
 
     private companion object {
         const val DAYS_IN_CHART = 14
+        const val DAYS_IN_HEATMAP = 30
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -65,6 +67,7 @@ class MainActivity : AppCompatActivity() {
         binding.btnRefresh.setOnClickListener { viewModel.refresh() }
         binding.btnRetry.setOnClickListener { viewModel.refresh() }
         binding.btnExport.setOnClickListener { exportCsv() }
+        binding.btnExportJson.setOnClickListener { exportJson() }
 
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
@@ -88,6 +91,7 @@ class MainActivity : AppCompatActivity() {
         binding.groupContent.isVisible = !state.loading && data.hasData
         binding.groupEmpty.isVisible = !state.loading && !data.hasData
         binding.btnExport.isEnabled = !state.loading && data.daily.isNotEmpty()
+        binding.btnExportJson.isEnabled = !state.loading && data.hasData
 
         bindOverview(data)
         bindCharts(data)
@@ -113,6 +117,14 @@ class MainActivity : AppCompatActivity() {
             "答对 ${data.overview.correctReviews} / 共 ${data.overview.totalReviews} 次"
         binding.tvTodayDetail.text =
             "今日复习 ${data.overview.todayReviews} 次 · 今日正确率 ${(data.overview.todayAccuracy * 100).toInt()}%"
+
+        val heatmap = fillLastDays(data, DAYS_IN_HEATMAP)
+        binding.heatmapChart.setData(heatmap)
+        binding.tvHeatmapSummary.text = getString(
+            R.string.heatmap_summary,
+            heatmap.sumOf { it.second },
+            heatmap.count { it.second > 0 }
+        )
     }
 
     /**
@@ -137,6 +149,31 @@ class MainActivity : AppCompatActivity() {
             row.tvMeaning.text = item.meaning
             row.tvCount.text = getString(R.string.wrong_count_format, item.wrongCount)
             binding.llWrong.addView(row.root)
+        }
+    }
+
+    private fun exportJson() {
+        val data = viewModel.state.value.data ?: return
+        if (!data.hasData) {
+            Toast.makeText(this, R.string.export_empty, Toast.LENGTH_SHORT).show()
+            return
+        }
+        lifecycleScope.launch {
+            JsonExporter.export(applicationContext, data)
+                .onSuccess { location ->
+                    Toast.makeText(
+                        this@MainActivity,
+                        getString(R.string.export_success, location),
+                        Toast.LENGTH_LONG
+                    ).show()
+                }
+                .onFailure { error ->
+                    Toast.makeText(
+                        this@MainActivity,
+                        getString(R.string.export_failed, error.message ?: "未知错误"),
+                        Toast.LENGTH_LONG
+                    ).show()
+                }
         }
     }
 

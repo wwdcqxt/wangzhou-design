@@ -10,4 +10,11 @@
     <color name="dash_bar">#14B8A6</color>
     <color name="dash_bar_dim">#99F6E4</color>
     <color name="dash_error">#DC2626</color>
+
+    <!-- 热力图 5 档颜色：0 次 → 10 次以上 -->
+    <color name="dash_heat_0">#E8EDF2</color>
+    <color name="dash_heat_1">#A7F3D0</color>
+    <color name="dash_heat_2">#34D399</color>
+    <color name="dash_heat_3">#10B981</color>
+    <color name="dash_heat_4">#047857</color>
 </resources>

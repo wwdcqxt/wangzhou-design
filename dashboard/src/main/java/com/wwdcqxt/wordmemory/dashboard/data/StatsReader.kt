@@ -18,7 +18,8 @@ class StatsReader(private val context: Context) {
             ?: error("无法访问主 App 数据（Provider 未响应）")
         val overview = overviewCursor.use { readOverview(it) }
 
-        val dailyCursor = resolver.query(StatsContract.DAILY, null, null, null, null)
+        // 一次取 30 天：柱状图取最近 14 天，热力图用全部 30 天
+        val dailyCursor = resolver.query(StatsContract.dailyUri(DAYS_FETCH), null, null, null, null)
         val daily = dailyCursor?.use { readDaily(it) } ?: emptyList()
 
         val wrongCursor = resolver.query(StatsContract.TOP_WRONG, null, null, null, null)
@@ -77,5 +78,9 @@ class StatsReader(private val context: Context) {
             )
         }
         return items
+    }
+
+    private companion object {
+        const val DAYS_FETCH = 30
     }
 }
