@@ -3,6 +3,9 @@
 
     <!-- 读取主 App 统计数据的签名级权限（两个 APK 使用同一签名时自动授予） -->
     <uses-permission android:name="com.wwdcqxt.wordmemory.permission.READ_STATS" />
+    <!-- 在线查词：调用免费词典 API（看板自己的联网功能） -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
 
     <application
         android:allowBackup="false"

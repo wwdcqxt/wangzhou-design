@@ -34,4 +34,10 @@
     <string name="unit_words">词</string>
     <string name="wrong_count_format">错 %1$d 次</string>
     <string name="updated_at">更新于 %1$s</string>
+
+    <!-- 在线查词（联网功能） -->
+    <string name="online_lookup_title">在线查词（联网）</string>
+    <string name="online_lookup_desc">输入英文单词，实时请求免费词典 API（Free Dictionary API，无需 Key）</string>
+    <string name="online_lookup_hint">输入英文单词，如 abandon</string>
+    <string name="online_lookup_button">查询</string>
 </resources>
