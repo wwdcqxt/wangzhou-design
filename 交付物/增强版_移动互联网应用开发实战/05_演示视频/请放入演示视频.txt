@@ -1,3 +1,0 @@
-把录好的演示视频命名为：202405100117_王洲_演示视频.mp4
-放到本文件夹后，在 D:\mobile app 根目录执行：powershell -ExecutionPolicy Bypass -File tools\rebuild_zips.ps1
-（或告诉助手视频路径，由助手重新打包）

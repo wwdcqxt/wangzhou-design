@@ -353,6 +353,7 @@ def build_enhanced():
         ":core 是共享层：Room 实体/DAO、算法、解析、统计仓库与 Provider 契约",
         "看板不直接读主 App 数据库，而是通过 ContentProvider 读取统计视图",
         "主 App 不安装看板也能完整使用；看板未检测到主 App 时给出权限错误态",
+        "两处联网：主 App 在线补充释义 + 看板在线查词（v1.2.0，免费词典 API）",
     ], Inches(0.65), Inches(4.15), Inches(12.0), Inches(2.4), size=16)
     page_no(slide, 2)
     notes(slide, "先讲清两个应用的边界与共享层。")
@@ -420,6 +421,7 @@ def build_enhanced():
     add_screenshot(slide, SHOTS / "dashboard_v1.1_heat.png", Inches(8.85), Inches(1.5), Inches(3.7), Inches(5.3))
     add_bullets(slide, [
         "总览六项：总词数 / 已掌握 / 待复习 / 复习次数 / 正确率 / 连续打卡",
+        "在线查词（v1.2.0，联网）：输入单词实时请求 Free Dictionary API",
         "BarChartView：14 天复习量柱状图（补齐缺失日期、柱宽上限）",
         "HeatmapView（v1.1.0）：30 天热力图，周一~周日日历布局，5 档绿色",
         "DonutChartView：正确率环形图 + 答对/总数与今日说明",
@@ -457,7 +459,23 @@ def build_enhanced():
     notes(slide, "提到 Android 10+ 不需要存储权限，以及 CSV 的 BOM。")
     page_no(slide, 8)
 
-    # 9 异常与三态
+    # 9 联网功能（v1.2.0）
+    slide = base_slide(prs, "联网功能（v1.2.0 新增）：看板在线查词",
+                       "增强版有两处真实联网：主 App 在线补充释义 + 看板在线查词")
+    add_screenshot(slide, SHOTS / "dashboard_lookup_v1.2.png", Inches(8.85), Inches(1.5), Inches(3.7), Inches(5.3))
+    add_bullets(slide, [
+        "入口：看板首页总览下方的「在线查词（联网）」卡片",
+        "输入英文单词 → 查询 → 显示音标与最多 4 条英文释义",
+        "接口：Free Dictionary API（dictionaryapi.dev，无需 API Key，8 秒超时）",
+        "HttpURLConnection + 协程 IO + org.json 解析；请求由看板 APK 独立发起",
+        "看板 Manifest 声明 INTERNET / ACCESS_NETWORK_STATE 权限",
+        "空输入/未找到/网络异常都有提示；不影响统计、图表、导出",
+        "新增 OnlineDictionaryTest 5 个单测，总单测 32 个",
+    ], Inches(0.65), Inches(1.95), Inches(7.9), Inches(4.5), size=14)
+    page_no(slide, 9)
+    notes(slide, "现场演示：输入 abandon 查询，回显音标与释义；输入 zzzzzz 演示未找到提示。")
+
+    # 10 异常与三态
     slide = base_slide(prs, "异常处理与三态 UI", "看板独立可用，出错不崩")
     add_table(slide, [
         ["场景", "表现"],
@@ -465,28 +483,29 @@ def build_enhanced():
         ["无数据", "空态卡片「还没有学习数据」，引导回主 App 复习"],
         ["主 App 未安装 / 不同签名", "SecurityException → 权限错误文案 + 重试"],
         ["Provider 异常", "错误游标 + 日志；看板显示错误文案 + 重试"],
+        ["在线查词：空输入 / 未找到 / 网络异常", "卡片内提示，不影响统计、图表与导出"],
         ["导出失败 / 空数据", "Toast 提示原因"],
         ["权限被拒（主 App 通知）", "主 App 降级为应用内横幅，不影响看板"],
     ], Inches(0.65), Inches(1.95), Inches(12.0), Inches(3.8), col_widths=[Inches(4.2), Inches(7.8)], size=15)
     add_bullets(slide, [
         "主 App 设置页可一键启动看板；看板未安装提示「未安装数据看板模块」",
     ], Inches(0.65), Inches(5.95), Inches(12.0), Inches(0.7), size=15)
-    page_no(slide, 9)
+    page_no(slide, 10)
     notes(slide, "可演示卸载主 App 后看板错误态（可选）。")
 
-    # 10 工程与质量
-    slide = base_slide(prs, "工程实践与质量", "35+ 次提交、27 个单元测试、v1.1.0")
+    # 11 工程与质量
+    slide = base_slide(prs, "工程实践与质量", "40+ 次提交、32 个单元测试、v1.2.0")
     add_table(slide, [
         ["指标", "内容"],
         ["模块", ":app / :core / :dashboard（两个 APK）"],
-        ["单元测试", "27 个 JVM 单测全过（算法 8 + 解析 8 + 打卡 5 + 拼写 6）"],
-        ["模拟器实测", "API 36：主 App 全流程、看板读数一致、热力图、CSV/JSON 导出验证"],
-        ["版本", "v1.0.0 → v1.1.0；CHANGELOG 记录新增/修复/计划"],
+        ["单元测试", "32 个 JVM 单测全过（算法 8 + 解析 8 + 打卡 5 + 拼写 6 + 在线查词 5）"],
+        ["模拟器实测", "API 36：主 App 全流程、看板读数一致、热力图、在线查词（联网）、CSV/JSON 导出验证"],
+        ["版本", "v1.0.0 → v1.1.0 → v1.2.0；CHANGELOG 记录新增/修复/计划"],
         ["问题修复", "导航默认值崩溃、edge-to-edge、释义缺失、按钮黑底、单日柱状图、删除级联"],
         ["Git", "按功能拆分提交，feat/fix/test/docs/chore 规范"],
     ], Inches(0.65), Inches(1.95), Inches(12.0), Inches(4.1), col_widths=[Inches(2.2), Inches(9.8)], size=13)
     add_text(slide, "https://github.com/wwdcqxt/wangzhou-design", Inches(0.65), Inches(6.2), Inches(12.0), Inches(0.4), 14, False, INDIGO)
-    page_no(slide, 10)
+    page_no(slide, 11)
     notes(slide, "结尾：提交两个 APK、报告、PPT、问答卷与演示视频。")
 
     OUT_ENH.parent.mkdir(parents=True, exist_ok=True)
