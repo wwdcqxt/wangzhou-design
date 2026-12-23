@@ -12,8 +12,8 @@ android {
         applicationId = "com.wwdcqxt.wordmemory.dashboard"
         minSdk = 24
         targetSdk = 36
-        versionCode = 2
-        versionName = "1.1.0"
+        versionCode = 3
+        versionName = "1.2.0"
     }
 
     buildTypes {
@@ -52,4 +52,8 @@ dependencies {
     implementation(libs.androidx.lifecycle.viewmodel.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)
     implementation(libs.kotlinx.coroutines.android)
+
+    testImplementation(libs.junit)
+    // JVM 单元测试里使用真实的 org.json 实现（Android SDK 中的实现是桩）
+    testImplementation("org.json:json:20231013")
 }

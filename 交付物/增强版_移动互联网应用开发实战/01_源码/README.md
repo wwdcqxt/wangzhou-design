@@ -47,7 +47,8 @@
 - **读写主 App 数据**：主 App 通过 `ContentProvider`（`com.wwdcqxt.wordmemory.provider`，`signature` 级读权限）暴露 `overview` / `daily` / `top_wrong` 三个视图，看板用 `ContentResolver` 查询；
 - **图表绘制**：`BarChartView`（14 天复习量柱状图）、`HeatmapView`（30 天学习热力图，5 档颜色）与 `DonutChartView`（正确率环形图）都是 Canvas 自绘，未引入第三方图表库；
 - **数据导出**：CSV 与 JSON 两种格式导出到「下载/WordMemory」，Android 10+ 走 MediaStore，无需存储权限；
-- **异常处理**：无权限、Provider 未响应、无数据分别给出错误态与空态提示。
+- **在线查词（联网功能，v1.2.0）**：看板 APK 独立调用免费词典 API（`dictionaryapi.dev`，无需 Key），输入英文单词返回音标与最多 4 条英文释义；与主 App 的「在线补充释义」一起构成两处真实网络请求；空输入、未找到、网络异常均有提示；
+- **异常处理**：无权限、Provider 未响应、无数据分别给出错误态与空态提示；在线查词失败只影响查词卡片，不影响统计、图表与导出。
 
 ## 四、艾宾浩斯算法（自定义业务逻辑）
 
@@ -115,7 +116,7 @@
 | [docs/录屏脚本.md](docs/录屏脚本.md) | 3 分钟录屏分镜与水印要求 |
 | [docs/用户测试报告模板.md](docs/用户测试报告模板.md) | 伴生模块产品化（10 分）用表 |
 | [docs/代码问答准备.md](docs/代码问答准备.md) | 抽查答辩自查题 |
-| [CHANGELOG.md](CHANGELOG.md) | 版本记录（v1.1.0） |
+| [CHANGELOG.md](CHANGELOG.md) | 版本记录（v1.2.0） |
 | `交付物/` | 期末提交用的两个压缩包（基础版 / 增强版）及其目录结构、提交说明与录制指南 |
 
 PPT 与 Word 由 `tools/` 下的脚本从 Markdown 生成，改完文档可重新生成。

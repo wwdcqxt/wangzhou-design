@@ -1,6 +1,7 @@
 package com.wwdcqxt.wordmemory.dashboard
 
 import android.os.Bundle
+import android.view.inputmethod.EditorInfo
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
@@ -9,6 +10,7 @@ import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
 import androidx.core.view.isVisible
 import androidx.core.view.updatePadding
+import androidx.core.widget.doAfterTextChanged
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.lifecycleScope
@@ -17,6 +19,7 @@ import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import com.wwdcqxt.wordmemory.core.domain.stats.StudyStreak
 import com.wwdcqxt.wordmemory.dashboard.data.DashboardData
+import com.wwdcqxt.wordmemory.dashboard.data.OnlineDictionary
 import com.wwdcqxt.wordmemory.dashboard.data.StatsReader
 import com.wwdcqxt.wordmemory.dashboard.databinding.ActivityDashboardBinding
 import com.wwdcqxt.wordmemory.dashboard.databinding.ItemWrongRowBinding
@@ -60,7 +63,12 @@ class MainActivity : AppCompatActivity() {
         viewModel = ViewModelProvider(
             this,
             viewModelFactory {
-                initializer { DashboardViewModel(StatsReader(applicationContext)) }
+                initializer {
+                    DashboardViewModel(
+                        reader = StatsReader(applicationContext),
+                        dictionary = OnlineDictionary()
+                    )
+                }
             }
         )[DashboardViewModel::class.java]
 
@@ -68,6 +76,20 @@ class MainActivity : AppCompatActivity() {
         binding.btnRetry.setOnClickListener { viewModel.refresh() }
         binding.btnExport.setOnClickListener { exportCsv() }
         binding.btnExportJson.setOnClickListener { exportJson() }
+
+        // 在线查词（联网功能）
+        binding.btnLookup.setOnClickListener { viewModel.lookup() }
+        binding.etLookup.doAfterTextChanged { text ->
+            viewModel.onLookupQueryChanged(text?.toString().orEmpty())
+        }
+        binding.etLookup.setOnEditorActionListener { _, actionId, _ ->
+            if (actionId == EditorInfo.IME_ACTION_SEARCH) {
+                viewModel.lookup()
+                true
+            } else {
+                false
+            }
+        }
 
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
@@ -79,6 +101,14 @@ class MainActivity : AppCompatActivity() {
     private fun render(state: DashboardViewModel.UiState) {
         binding.progressBar.isVisible = state.loading
         binding.groupError.isVisible = state.error != null && !state.loading
+
+        // 在线查词状态（与统计数据是否为空无关）
+        binding.pbLookup.isVisible = state.lookupLoading
+        binding.btnLookup.isEnabled = !state.lookupLoading
+        binding.tvLookupResult.isVisible = state.lookupResult != null
+        binding.tvLookupResult.text = state.lookupResult
+        binding.tvLookupError.isVisible = state.lookupError != null
+        binding.tvLookupError.text = state.lookupError
 
         state.error?.let { error ->
             binding.tvError.text = when (error) {
