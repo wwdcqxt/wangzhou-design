@@ -2,6 +2,18 @@
 
 本项目遵循语义化版本；日期为本地时间。
 
+## [1.2.0] - 2026-12-23
+
+### 伴生模块（数据看板 · 1 学分）
+
+**新增**
+- 在线查词（联网功能）：看板 APK 调用免费词典 API（Free Dictionary API，无需 API Key），输入英文单词返回音标与最多 4 条英文释义；Manifest 声明 `INTERNET` / `ACCESS_NETWORK_STATE` 权限；含加载中、空输入、未找到、网络异常提示
+- 新增 `OnlineDictionary`、`OnlineDictionaryTest`（5 个解析单测，单元测试总数 32 个）
+- 看板版本升级至 1.2.0（versionCode 3）
+
+**说明**
+- 增强版共有两处真实联网功能：主 App「在线补充释义」+ 看板「在线查词」，分别由两个 APK 独立发起请求（dictionaryapi.dev）
+
 ## [1.1.0] - 2026-12-16
 
 ### 主 App（单词记忆 · 2 学分）
